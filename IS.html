@@ -1,0 +1,122 @@
+<head>
+    <title>Benha University - Login</title>
+
+    <link rel="stylesheet" href="is.css">
+</head>
+
+<body>
+
+    <!-- Login Card -->
+    <main class="login-container">
+
+        <div class="login-card">
+
+            /* Logo */
+            <div class="university-logo">
+                🎓
+            </div>
+
+         <!-- الكلام تحت البرنيطه -->
+            <h1>WELCOME TO</h1>
+            <h2>BENHA UNIVERSITY</h2>
+
+            <div class="title-line"></div>
+
+
+           <!-- Login Form -->
+            <form id="loginForm">
+
+                <!-- Student Code -->
+                <div class="input-group">
+
+                    <span class="input-icon">▣</span>
+
+                    <input
+                        type="text"
+                        id="studentCode"
+                        placeholder="Enter Student Code"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- Password -->
+                <div class="input-group">
+
+                    <span class="input-icon">🔒</span>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter Password"
+                        required
+                    >
+
+                    <span
+                        class="toggle-password"
+                        onclick="togglePassword()"
+                    >👁</span>
+
+                </div>
+
+
+                <!--اخر الفورم الsign up .forget-->
+                <div class="options">
+
+                    <a href="signup.html" class="signup">
+                        Sign Up
+                    </a>
+
+                    <a href="password.html"
+                       class="forgot">
+                        Forgot password?
+                    </a>
+                 
+                </div>
+
+
+                <!--Login Button */-->
+                <button 
+                type="button"
+                class="login-btn"
+                onclick="window.location.href='login.html'"
+                >➜</span>
+                    Log in
+
+                </button>
+
+                <p id="message"></p>
+
+            </form>
+
+        </div>
+
+    </main>
+
+
+    <!-- Footer الحته اللي تحت  -->
+    <footer class="footer">
+
+        <div class="footer-item university-name">
+            <span class="footer-icon">🏛</span>
+            <h3>Benha University</h3>
+        </div>
+
+        <div class="footer-divider"></div>
+
+        <div class="footer-item">
+            <span>▦</span>
+            <p>2026 - 2027</p>
+        </div>
+
+        <div class="footer-divider"></div>
+
+      
+
+    </footer>
+
+</body>
+</html>
+
+
