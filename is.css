@@ -1,4 +1,12 @@
+@charset "UTF-8";
+
 * {
+    box-sizing: border-box;
+}
+
+* 
+
+{
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -1941,6 +1949,49 @@ body {
     background: white;
     opacity: 0.7;
 }
+/* Fix icons and emoji in all pages */
 
+.logo,
+.university-logo,
+.card-icon,
+.input-icon,
+.toggle-password,
+.profile,
+.footer-icon,
+.welcome-icon,
+.brand,
+.footer-brand,
+.navbar,
+.card,
+button,
+a {
+    font-family: "Segoe UI Emoji",
+                 "Segoe UI Symbol",
+                 "Arial",
+                 sans-serif;
+}
+
+/* Keep emoji visible */
+.logo,
+.university-logo,
+.card-icon,
+.input-icon,
+.toggle-password,
+.profile,
+.footer-icon,
+.welcome-icon {
+    font-style: normal;
+}
+
+.logo,
+.profile,
+.student-icon,
+.icon,
+.back-button,
+.footer-brand span,
+.year {
+    font-family: "Segoe UI Emoji", "Segoe UI Symbol", sans-serif !important;
+    font-style: normal;
+}
 
 

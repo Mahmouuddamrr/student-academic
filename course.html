@@ -1,0 +1,207 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>My Courses</title>
+    <link rel="stylesheet" href="is.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <div class="brand">
+            <span class="logo">🎓</span>
+            <h2>Benha University</h2>
+            <span class="divider"></span>
+            <p>Student Portal</p>
+        </div>
+
+        <div class="profile">
+            <a href="student.html">♙</a>
+        </div>
+
+        <nav class="nav-links">
+            <a href="student.html">My Profile</a>
+            <a href="course.html">My Courses</a>
+        </nav>
+
+    </header>
+
+    <main class="main">
+
+        <section class="dashboard">
+
+            <div class="page-title">
+                <h1>My Courses</h1>
+                <p>Academic Courses Information</p>
+                <span class="line"></span>
+            </div>
+
+            <div class="courses-grid" id="coursesGrid">
+                <p>Loading courses...</p>
+            </div>
+
+            <div class="back-container">
+                <a href="student.html" class="back-button">
+                    ← Back to Student Dashboard
+                </a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+
+        <div class="footer-brand">
+            <span>🏛</span>
+            <h3>Benha University</h3>
+            <span class="divider"></span>
+            <p>Knowledge Builds a Better Future</p>
+        </div>
+
+        <div class="year">
+            ▦ 2026 - 2027
+        </div>
+
+    </footer>
+
+<script>
+
+const savedData = sessionStorage.getItem("studentData");
+
+if (!savedData) {
+
+    alert("Please login first!");
+    window.location.replace("loginin.html");
+
+} else {
+
+    const student = JSON.parse(savedData);
+
+    const coursesGrid = document.getElementById("coursesGrid");
+
+    const icons = ["📊", "💻", "📐", "🤖", "🔍", "📈"];
+
+    async function loadCourses() {
+
+        try {
+
+            const response = await fetch(
+                "http://127.0.0.1:8000/courses"
+            );
+
+            const courses = await response.json();
+
+            if (!response.ok) {
+                throw new Error("Could not load courses");
+            }
+
+            const enrolledResponse = await fetch(
+                `http://127.0.0.1:8000/students/${student.student_id}/courses`
+            );
+
+            const enrolledCourses = await enrolledResponse.json();
+
+            if (!enrolledResponse.ok) {
+                throw new Error("Could not load your courses");
+            }
+
+            const enrolledIds = enrolledCourses.map(
+                course => course.course_id
+            );
+
+            coursesGrid.innerHTML = "";
+
+            if (courses.length === 0) {
+                coursesGrid.textContent = "No courses available.";
+                return;
+            }
+
+            courses.forEach((course, index) => {
+
+                const isEnrolled = enrolledIds.includes(course.id);
+
+                const card = document.createElement("div");
+                card.className = "course-card";
+
+                const icon = document.createElement("div");
+                icon.className = "course-icon";
+                icon.textContent = icons[index % icons.length];
+
+                const title = document.createElement("h2");
+                title.textContent = course.course_name;
+
+                const hours = document.createElement("p");
+                hours.textContent = "Credit Hours: " + course.credit_hours;
+
+                const status = document.createElement("div");
+                status.className = "grade";
+                status.textContent = isEnrolled ? "Enrolled" : "Not Enrolled";
+
+                const button = document.createElement("button");
+                button.textContent = isEnrolled ? "Enrolled" : "Enroll";
+                button.disabled = isEnrolled;
+
+                button.addEventListener("click", async function () {
+
+                    button.disabled = true;
+                    button.textContent = "Loading...";
+
+                    try {
+
+                        const enrollResponse = await fetch(
+                            `http://127.0.0.1:8000/enroll-course?student_id=${student.student_id}&course_id=${course.id}`,
+                            {
+                                method: "POST"
+                            }
+                        );
+
+                        const result = await enrollResponse.json();
+
+                        if (!enrollResponse.ok) {
+                            throw new Error(result.detail || "Enrollment failed");
+                        }
+
+                        status.textContent = "Enrolled";
+                        button.textContent = "Enrolled";
+
+                    } catch (error) {
+
+                        alert(error.message);
+                        button.disabled = false;
+                        button.textContent = "Enroll";
+
+                    }
+
+                });
+
+                card.appendChild(icon);
+                card.appendChild(title);
+                card.appendChild(hours);
+                card.appendChild(status);
+                card.appendChild(button);
+
+                coursesGrid.appendChild(card);
+
+            });
+
+        } catch (error) {
+
+            coursesGrid.textContent =
+                "Unable to load courses. Check the server.";
+
+            console.error(error);
+
+        }
+
+    }
+
+    loadCourses();
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,51 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <title>Benha University - Login</title>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <title>Benha University - Login</title>
+    <link rel="stylesheet" href="is.css">
+</head>
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Benha University - Login</title>
     <link rel="stylesheet" href="is.css">
 </head>
 
 <body>
 
-    <!-- Login Card -->
     <main class="login-container">
-
         <div class="login-card">
 
-            /* Logo */
-            <div class="university-logo">
-                🎓
-            </div>
+            <div class="university-logo">🎓</div>
 
-         <!-- الكلام تحت البرنيطه -->
             <h1>WELCOME TO</h1>
             <h2>BENHA UNIVERSITY</h2>
 
             <div class="title-line"></div>
 
-
-           <!-- Login Form -->
             <form id="loginForm">
 
-                <!-- Student Code -->
                 <div class="input-group">
-
                     <span class="input-icon">▣</span>
-
                     <input
                         type="text"
                         id="studentCode"
                         placeholder="Enter Student Code"
                         required
                     >
-
                 </div>
 
-
-                <!-- Password -->
                 <div class="input-group">
-
                     <span class="input-icon">🔒</span>
-
                     <input
                         type="password"
                         id="password"
@@ -57,46 +55,91 @@
                         class="toggle-password"
                         onclick="togglePassword()"
                     >👁</span>
-
                 </div>
 
-
-                <!--اخر الفورم الsign up .forget-->
                 <div class="options">
+                    <a href="singup.html" class="signup">Sign Up</a>
+                  <a href="password.html?mode=forgot" class="forgot">
+    Forgot Password?
+</a>
+    
 
-                    <a href="signup.html" class="signup">
-                        Sign Up
-                    </a>
-
-                    <a href="password.html"
-                       class="forgot">
-                        Forgot password?
-                    </a>
-                 
                 </div>
 
-
-                <!--Login Button */-->
-                <button 
-                type="button"
-                class="login-btn"
-                onclick="window.location.href='login.html'"
-                >➜</span>
-                    Log in
-
+                <button type="submit" class="login-btn">
+                    ➜ Log in
                 </button>
 
                 <p id="message"></p>
 
             </form>
-
         </div>
-
     </main>
 
-
-    <!-- Footer الحته اللي تحت  -->
     <footer class="footer">
+        <script>
+
+    const loginForm = document.getElementById("loginForm");
+
+    loginForm.addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const studentCode = document.getElementById("studentCode").value;
+        const password = document.getElementById("password").value;
+        const message = document.getElementById("message");
+
+        message.textContent = "Checking...";
+
+        try {
+
+            const response = await fetch("http://127.0.0.1:8000/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    student_code: studentCode,
+                    password: password
+                })
+            });
+
+            const data = await response.json();
+
+        if (response.ok) {
+
+    sessionStorage.setItem("studentData", JSON.stringify(data));
+
+    message.textContent = "Welcome " + data.full_name;
+
+    window.location.href = "student.html";
+
+} else {
+
+    message.textContent = data.detail || "Login failed";
+
+}
+
+        } catch (error) {
+
+            message.textContent =  "Cannot connect to server!";
+
+            console.error(error);
+
+        }
+
+    });
+
+    function togglePassword() {
+
+        const passwordInput = document.getElementById("password");
+
+        passwordInput.type =
+            passwordInput.type === "password" ? "text" : "password";
+
+    }
+
+</script>
 
         <div class="footer-item university-name">
             <span class="footer-icon">🏛</span>
@@ -112,11 +155,7 @@
 
         <div class="footer-divider"></div>
 
-      
-
     </footer>
 
 </body>
 </html>
-
-

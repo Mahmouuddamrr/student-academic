@@ -1,5 +1,7 @@
 <html>
     <head>
+        
+<meta charset="UTF-8">
 
     <title>Student Information</title>
 
@@ -18,7 +20,11 @@
             <p>Student Portal</p>
         </div>
 
-        <div class="profile">♙</div>
+       <button class="profile" onclick="logout()">Logout</button>
+       <nav class="nav-links">
+    <a href="student.html">My Profile</a>
+    <a href="course.html">My Courses</a>
+</nav>
 
     </header>
 
@@ -56,7 +62,7 @@
                     <div class="icon">👤</div>
                     <div class="info-text">
                         <span>Full Name</span>
-                        <h3>Student Name</h3>
+                       <h3 id="studentName">Loading...</h3>
                     </div>
                 </div>
 
@@ -65,7 +71,7 @@
                     <div class="icon">🪪</div>
                     <div class="info-text">
                         <span>Student ID</span>
-                        <h3>2026XXXX</h3>
+                        <h3 id="studentCode">Loading...</h3>
                     </div>
                 </div>
 
@@ -101,18 +107,34 @@
                     <div class="icon">✉️</div>
                     <div class="info-text">
                         <span>Email Address</span>
-                        <h3>student@univ.edu</h3>
+                        <h3 id="studentEmail">Loading...</h3>
                     </div>
                 </div>
+                <div class="info-card">
+    <div class="icon">📱</div>
+    <div class="info-text">
+        <span>Phone Number</span>
+        <h3 id="studentPhone">Loading...</h3>
+    </div>
+</div>
 
             </div>
+            <div class="back-container">
+
+    <a href="course.html" class="back-button">
+        📚 My Courses
+    </a>
+
+</div>
+
 
 
             <!-- Back Button -->
             <div class="back-container">
 
-                <a href="login.html" class="back-button">
-                    ← Back to Dashboard
+               <a href="loginin.html" class="back-button">
+    ← Back to Login
+</a>
                 </a>
 
             </div>
@@ -137,6 +159,40 @@
         </div>
 
     </footer>
+    <script>
 
+const savedData = sessionStorage.getItem("studentData");
+
+if (savedData) {
+
+    const student = JSON.parse(savedData);
+
+    document.getElementById("studentName").textContent =
+        student.full_name;
+    document.getElementById("studentCode").textContent =
+    student.student_code;
+    document.getElementById("studentEmail").textContent =
+    student.email;
+    document.getElementById("studentPhone").textContent =
+    student.phone;
+
+} else {
+
+    window.location.href = "loginin.html";
+
+}
+
+</script>
+<script>
+
+function logout() {
+
+    sessionStorage.removeItem("studentData");
+
+    window.location.replace("IS.html");
+
+}
+
+</script>
 </body>
 </html>

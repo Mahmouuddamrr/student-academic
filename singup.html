@@ -1,6 +1,7 @@
 <html> 
 
 <head>
+    <meta charset="UTF-8">
     
     <title>Benha University - Sign Up</title>
     <link rel="stylesheet" href="is.css">
@@ -61,7 +62,7 @@
 
                 <p class="login-text">
                     Already have an account?
-                    <a href="login.html">Login</a>
+                    <a href="IS.html">Login</a>
                 </p>
 
             </form>
@@ -88,6 +89,61 @@
     </div>
 
     
+<script>
+const signupForm = document.getElementById("signupForm");
 
+signupForm.addEventListener("submit", async function(event) {
+event.preventDefault();
+
+const inputs = signupForm.querySelectorAll("input");
+
+const fullName = inputs[0].value.trim();
+const studentCode = inputs[1].value.trim();
+const email = inputs[2].value.trim();
+const phone = inputs[3].value.trim();
+const password = inputs[4].value;
+const confirmPassword = inputs[5].value;
+
+const message = document.getElementById("message");
+
+if (password !== confirmPassword) {
+message.textContent = "Passwords do not match!";
+message.style.color = "red";
+return;
+}
+
+try {
+const response = await fetch("http://127.0.0.1:8000/register", {
+method: "POST",
+headers: {
+"Content-Type": "application/json"
+},
+body: JSON.stringify({
+full_name: fullName,
+student_code: studentCode,
+email: email,
+phone: phone,
+password: password
+})
+});
+
+const result = await response.json();
+
+if (response.ok) {
+message.textContent = "Account created successfully!";
+message.style.color = "green";
+signupForm.reset();
+} else {
+message.textContent = result.detail || "Registration failed";
+message.style.color = "red";
+}
+
+} catch (error) {
+    console.error("Connection Error:", error);
+    message.textContent = "Error: " + error.message;
+    message.style.color = "red";
+}
+});
+</script>
 </body>
 </html>
